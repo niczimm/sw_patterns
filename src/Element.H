@@ -34,6 +34,7 @@ namespace dom
 };
 
 // Factory Method - Concrete Product
+// Strategy Pattern - Concrete Strategy
 class Element_Impl : public virtual dom::Element, Node_Impl
 {
 private:

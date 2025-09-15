@@ -24,6 +24,7 @@ namespace dom
 };
 
 // Factory Method - Concrete Product
+// Strategy Pattern - Concrete Strategy
 class Attr_Impl : public virtual dom::Attr, Node_Impl
 {
 protected:

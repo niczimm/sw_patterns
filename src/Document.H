@@ -29,6 +29,7 @@ namespace dom
 };
 
 // Factory Method - Concrete Creator
+// Strategy Pattern - Concrete Strategy
 class Document_Impl : public virtual dom::Document, public virtual Node_Impl
 {
 public:
