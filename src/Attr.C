@@ -33,3 +33,10 @@ dom::Element *		Attr_Impl::getOwnerElement(void)
 {
 	return (dom::Element *)Node_Impl::getParentNode();
 }
+
+void Attr_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel)
+{
+	file <<
+		" " << getName() << "=\"" << getValue() << "\"";
+	
+}

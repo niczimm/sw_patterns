@@ -1,6 +1,7 @@
 #include "Element.H"
 #include "Attr.H"
 #include "Document.H"
+#include "Text.H"
 
 
 Element_Impl::Element_Impl(const std::string & tagName, dom::Document * document) : Node_Impl(tagName, dom::Node::ELEMENT_NODE),
@@ -139,4 +140,47 @@ dom::Attr *		Element_Impl::setAttributeNode(dom::Attr * newAttr)
 	dynamic_cast<Node_Impl *>(dynamic_cast<Node *>(newAttr))->setParent(this);
 	attributes.push_back(newAttr);
 	return oldAttribute;
+}
+
+void Element_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel)
+{
+	strategy->indent(file, indentationLevel);
+	file << "<" << getTagName();
+
+	int	attrCount	= 0;
+
+	for (dom::NamedNodeMap::iterator i = getAttributes()->begin();
+		i != getAttributes()->end();
+		i++)
+	{
+		(*i)->serialize(strategy, file, indentationLevel);
+		attrCount++;
+	}
+
+	if (attrCount > 0)
+		strategy->space(file);
+
+	if (getChildNodes()->size() == 0)
+	{
+		file << "/>";
+		strategy->newline(file);
+	}
+	else
+	{
+		file << ">";
+		strategy->newline(file);
+		indentationLevel++;
+
+		for (dom::NodeList::iterator i = getChildNodes()->begin();
+			i != getChildNodes()->end();
+			i++)
+			if (dynamic_cast<dom::Element *>(*i) != 0 || dynamic_cast<dom::Text *>(*i) != 0) //TODO
+				(*i)->serialize(strategy, file, indentationLevel);
+
+		indentationLevel--;
+		strategy->indent(file, indentationLevel);
+		file << "</" << getTagName() + ">";
+		strategy->newline(file);
+	}
+	
 }

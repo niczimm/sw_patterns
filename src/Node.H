@@ -3,12 +3,16 @@
 
 #include <string>
 #include "NodeList.H"
+#include "Strategy.H"
+
+class SerializationStrategy; //Forward declaration for Strategy pattern
 
 namespace dom
 {
 	class Document;
 
 	// Factory Method - Product
+	// Strategy Pattern - Strategy Interface
 	class Node
 	{
 	public:
@@ -36,7 +40,8 @@ namespace dom
 		virtual Node *			appendChild(Node * newChild)			= 0;
 		virtual bool			hasChildNodes(void)				= 0;
 		virtual const std::string &	getLocalName(void)				= 0;
-		virtual void serialize(dom::Node * node, std::fstream & file) = 0; // Strategy pattern Algorithm Interface
+		// Algorithm Interface (Strategy pattern)
+		virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel) = 0; // Strategy pattern Algorithm Interface
 	};
 
 	class DOMException
@@ -77,7 +82,7 @@ protected:
 	dom::Document *	document;
 
 	Node_Impl(const std::string & name, short type);
-public:
+public:	
 	virtual ~Node_Impl();
 
 	virtual const std::string &	getNodeName(void);

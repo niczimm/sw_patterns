@@ -39,6 +39,9 @@ public:
 	virtual const std::string &	getValue(void);
 	virtual void			setValue(const std::string & value);
 	virtual dom::Element *		getOwnerElement(void);
+
+	// Algorithm Interface (Strategy pattern)
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 };
 
 #endif // ATTR_H

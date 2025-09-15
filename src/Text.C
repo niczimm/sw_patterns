@@ -106,3 +106,11 @@ dom::Text *		Text_Impl::splitText(int offset)
 		throw dom::DOMException(dom::DOMException::INDEX_SIZE_ERR, "Index larget than Text node's value.");
 	}
 }
+
+void Text_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel)
+{
+	strategy->indent(file, indentationLevel);
+	file << getData();
+	strategy->newline(file);
+}
+

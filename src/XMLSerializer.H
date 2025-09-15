@@ -3,18 +3,23 @@
 #include <ios>
 
 #include "Node.H"
+#include "Strategy.H"
 
+// Strategy Pattern - Context
 class XMLSerializer
 {
 private:
 	std::fstream		file;
 	int			indentationLevel;
+	SerializationStrategy *		strategy;
 
-	virtual void		prettyIndentation();
 public:
-	XMLSerializer(const std::string & filename) : indentationLevel(0), file(filename.c_str(), std::ios_base::out)	{}
+	XMLSerializer(SerializationStrategy * s, const std::string & filename) : strategy(s), indentationLevel(0), file(filename.c_str(), std::ios_base::out)	{}
 	~XMLSerializer() {}
 
-	virtual void		serializePretty(dom::Node * node);
-	virtual void		serializeMinimal(dom::Node * node);
+	// Strategy - Context interface to Node (Strategy pattern) and Serialization (Strategy pattern)
+	void serialize(dom::Node* node) {
+        node->serialize(strategy, file, indentationLevel);
+		file.flush();
+    }
 };

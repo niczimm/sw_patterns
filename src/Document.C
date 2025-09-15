@@ -47,9 +47,9 @@ dom::Element * Document_Impl::getDocumentElement()
 	return 0;
 }
 
-void Document_Impl::serialize(dom::Node * node, std::fstream & file)
+void Document_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel)
 {
 	file << "<? xml version=\"1.0\" encoding=\"UTF-8\"?>";
-	file << "\n";
-	XMLSerializer::serializePretty(dynamic_cast<dom::Document *>(node)->getDocumentElement());
+	strategy->newline(file);
+	getDocumentElement()->serialize(strategy, file, indentationLevel);
 }

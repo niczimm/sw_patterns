@@ -52,6 +52,9 @@ public:
 	virtual void			deleteData(int offset, int count);
 	virtual void			replaceData(int offset, int count, const std::string & arg);
 	virtual dom::Text *		splitText(int offset);
+
+	// Algorithm Interface (Strategy pattern)
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 };
 
 #endif // TEXT_H

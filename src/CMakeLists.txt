@@ -15,6 +15,8 @@ target_sources(Patterns PUBLIC
 	Node.C
 	Node.H
 	NodeList.H
+	Strategy.H
+	Strategy.C
 	Test.C
 	Text.C
 	Text.H

@@ -133,10 +133,12 @@ void testSerializer(int argc, char** argv)
 	//
 	// Serialize
 	//
-	XMLSerializer	xmlSerializer(argv[2]);
-	xmlSerializer.serializePretty(document);
-	XMLSerializer	xmlSerializer2(argv[3]);
-	xmlSerializer2.serializeMinimal(document);
+	// Strategy pattern - choose strategy at runtime
+	XMLSerializer* xmlSerializer = new XMLSerializer(new SerializationPretty(), argv[2]);
+	xmlSerializer->serialize(document);
+
+	XMLSerializer* xmlSerializer2 = new XMLSerializer(new SerializationMinimal(), argv[3]);
+	xmlSerializer2->serialize(document);
 
 	// delete Document and tree.
 }
@@ -283,8 +285,9 @@ void testValidator(int argc, char** argv)
 	//
 	// Serialize
 	//
-	XMLSerializer	xmlSerializer(argv[2]);
-	xmlSerializer.serializePretty(document);
+	// Strategy pattern
+	XMLSerializer* xmlSerializer = new XMLSerializer(new SerializationPretty(), argv[2]);
+	xmlSerializer->serialize(document);
 
 	// delete Document and tree.
 }

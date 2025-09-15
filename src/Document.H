@@ -45,7 +45,7 @@ public:
 	virtual dom::Element *	getDocumentElement();
 
 	// Algorithm Interface (Strategy pattern)
-	virtual void serialize(dom::Node * node, std::fstream & file);
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 };
 
 #endif // DOCUMENT_H
