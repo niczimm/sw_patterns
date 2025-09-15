@@ -1,0 +1,15 @@
+{
+    "files.associations": {
+        "Element.C": "cpp",
+        "Document.C": "cpp",
+        "Test.C": "cpp",
+        "NamedNodeMap.C": "cpp",
+        "Attr.C": "cpp",
+        "Node.C": "cpp",
+        "XMLTokenizer.C": "cpp",
+        "XMLValidator.C": "cpp",
+        "Text.C": "cpp",
+        "XMLSerializer.C": "cpp",
+        "list": "cpp"
+    }
+}
