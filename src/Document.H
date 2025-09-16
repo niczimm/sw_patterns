@@ -1,9 +1,8 @@
-#ifndef DOCUMENT_H
-#define DOCUMENT_H
-
+# pragma once
 #include <string>
-
 #include "Node.H"
+
+class XMLValidator;
 
 namespace dom
 {
@@ -30,6 +29,7 @@ namespace dom
 
 // Factory Method - Concrete Creator
 // Strategy Pattern - Concrete Strategy
+// Decorator Pattern - Concrete Component
 class Document_Impl : public virtual dom::Document, public virtual Node_Impl
 {
 public:
@@ -37,7 +37,7 @@ public:
 
 	virtual ~Document_Impl();
 
-	// TODO - would work well with Template Method pattern...?
+	// TODO - would work well with Template Method pattern... or could have parameterized
 	virtual dom::Element *	createElement(const std::string & tagName);
 	virtual dom::Text *	createTextNode(const std::string & data);
 	virtual dom::Attr *	createAttribute(const std::string & name);
@@ -49,4 +49,29 @@ public:
 	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 };
 
-#endif // DOCUMENT_H
+// Decorator Pattern - Concrete Decorator (Decoding Node)
+class DocumentValidator : public virtual dom::Document, public virtual Node_Impl
+{
+private:
+	dom::Document* wrappedDocument;
+	XMLValidator* validator;
+
+public:
+	DocumentValidator(dom::Document* doc, XMLValidator* val);
+
+	virtual ~DocumentValidator();
+
+	virtual dom::Element *	createElement(const std::string & tagName);
+	virtual dom::Text *	createTextNode(const std::string & data) { return wrappedDocument->createTextNode(data); }	// No TextValidator functionality needed yet
+	virtual dom::Attr *	createAttribute(const std::string & name);
+	virtual dom::Attr *	createAttribute(const std::string & name, const std::string & value) { return wrappedDocument->createAttribute(name, value); }
+	virtual dom::NodeList * createNodeList() { return wrappedDocument->createNodeList(); }
+	virtual dom::Element *	getDocumentElement() { return wrappedDocument->getDocumentElement(); }
+
+	virtual dom::Node* appendChild(dom::Node* newChild) override;
+
+	// Algorithm Interface (Strategy pattern)
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel) { wrappedDocument->serialize(strategy, file, indentationLevel); }
+
+};
+

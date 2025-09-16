@@ -6,6 +6,8 @@
 #include "Node.H"
 #include "NamedNodeMap.H"
 
+class XMLValidator;
+
 namespace dom
 {
 	class Attr;
@@ -62,6 +64,38 @@ public:
 	// Algorithm Interface (Strategy pattern)
 	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 
+};
+
+// Decorator Pattern - Concrete Decorator (Decoding Node)
+class ElementValidator : public dom::Element, public virtual Node_Impl {
+private:
+    dom::Element* wrappedElement;
+    XMLValidator* validator;
+	NamedNodeMap_Impl	attributes;
+public:
+    ElementValidator(dom::Element* elem, XMLValidator* v);
+	virtual ~ElementValidator();
+
+	virtual const std::string &	getAttribute(const std::string & name) { return wrappedElement->getAttribute(name); }
+	virtual dom::Attr *		getAttributeNode(const std::string & name) { return wrappedElement->getAttributeNode(name); }
+	virtual dom::NodeList *		getElementsByTagName(const std::string & tagName) { return wrappedElement->getElementsByTagName(tagName); }
+	virtual const std::string &	getTagName(void) { return wrappedElement->getTagName(); }
+	virtual bool			hasAttribute(const std::string & name) { return wrappedElement->hasAttribute(name); }
+	virtual void			removeAttribute(const std::string & name) { wrappedElement->removeAttribute(name); }
+	virtual dom::Attr *		removeAttributeNode(dom::Attr * oldAttr) { return wrappedElement->removeAttributeNode(oldAttr); }
+	virtual void			setAttribute(const std::string & name, const std::string & value);
+	virtual dom::Attr *		setAttributeNode(dom::Attr * newAttr);
+
+	virtual dom::Node* appendChild(dom::Node* newChild) override;
+
+	virtual dom::NamedNodeMap *	getAttributes(void)	{ return &attributes; }
+	virtual bool			hasAttributes(void)	{ return attributes.size() > 0; }
+
+	// Algorithm Interface (Strategy pattern)
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel) {
+		wrappedElement->serialize(strategy, file, indentationLevel); }
+
+    // Forward all other methods to wrappedElement
 };
 
 #endif // ELEMENT_H

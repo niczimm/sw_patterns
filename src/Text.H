@@ -5,6 +5,8 @@
 
 #include "Node.H"
 
+class XMLValidator;
+
 namespace dom
 {
 	class Document;
@@ -57,5 +59,35 @@ public:
 	// Algorithm Interface (Strategy pattern)
 	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
 };
+
+// Decorator Pattern - Concrete Decorator (Decoding Node)
+// class TextValidator : public virtual dom::Text, public virtual Node_Impl
+// {
+// private:
+// 	dom::Text* wrappedText;
+// 	XMLValidator* validator;
+
+// public:
+// 	DocumentValidator(dom::Text* doc, XMLValidator* val);
+
+// 	virtual ~TextValidator();
+
+// 	virtual const std::string &	getName(void) { return wrappedText->getName(); }
+// 	virtual const std::string &	getData(void) { return wrappedText->getData(); }
+// 	virtual const std::string &	getValue(void) { return wrappedText->getValue(); }
+// 	virtual void			setData(const std::string & value);
+// 	virtual void			setValue(const std::string & value);
+// 	virtual int			getLength(void) { return wrappedText->getLength(); }
+// 	virtual const std::string &	substringData(int offset, int count) { return wrappedText->substringData(offset, count); }
+// 	virtual void			appendData(const std::string & arg);
+// 	virtual void			insertData(int offset, const std::string & arg);
+// 	virtual void			deleteData(int offset, int count);
+// 	virtual void			replaceData(int offset, int count, const std::string & arg);
+// 	virtual dom::Text *		splitText(int offset) { return wrappedText->splitText(offset); }
+
+// 	// Algorithm Interface (Strategy pattern)
+// 	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel) { wrappedText->serialize(strategy, file, indentationLevel); }
+
+// };
 
 #endif // TEXT_H

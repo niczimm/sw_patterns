@@ -1,4 +1,5 @@
 #include "Attr.H"
+#include "XMLValidator.H"
 
 Attr_Impl::Attr_Impl(const std::string & tagName, dom::Document * document) : Node_Impl(tagName, dom::Node::ATTRIBUTE_NODE)
 {
@@ -31,7 +32,7 @@ void			Attr_Impl::setValue(const std::string & value)
 
 dom::Element *		Attr_Impl::getOwnerElement(void)
 {
-	return (dom::Element *)Node_Impl::getParentNode();
+	return dynamic_cast<dom::Element*>(Node_Impl::getParentNode());
 }
 
 void Attr_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel)
@@ -39,4 +40,19 @@ void Attr_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, 
 	file <<
 		" " << getName() << "=\"" << getValue() << "\"";
 	
+}
+
+AttrValidator::AttrValidator(dom::Attr* attr, XMLValidator* val) : wrappedAttribute(attr), validator(val), Node_Impl("", dom::Node::ATTRIBUTE_NODE) {}
+AttrValidator::~AttrValidator() {}
+
+void AttrValidator::AttrValidator::setValue(const std::string & value)
+{
+	if (validator->canAddText(getOwnerElement()))
+	{
+		wrappedAttribute->setValue(value);
+	}
+	else
+	{
+		throw std::runtime_error("Invalid attribute value");
+	}
 }

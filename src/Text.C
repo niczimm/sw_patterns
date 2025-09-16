@@ -1,6 +1,7 @@
 #include "Text.H"
 #include "Document.H"
 #include <stdexcept>
+#include "XMLValidator.H"
 
 Text_Impl::Text_Impl(const std::string value, dom::Document * document) : Node_Impl("", dom::Node::TEXT_NODE)
 {
@@ -113,4 +114,20 @@ void Text_Impl::serialize(SerializationStrategy* strategy, std::fstream & file, 
 	file << getData();
 	strategy->newline(file);
 }
+
+// TextValidator::TextValidator(Document* doc, XMLValidator* val) : wrappedDocument(doc), validator(val), Node_Impl("", dom::Node::TEXT_NODE) {}
+// TextValidator::~TextValidator() {}
+
+// dom::Element * TextValidator::createElement(const std::string & tagName)
+// {
+// 	if (validator->canRootElement(tagName))
+// 	{
+// 		return wrappedDocument->createElement(tagName);
+// 	}
+// 	else
+// 	{
+// 		printf("Attempted invalid schema operation.");
+// 		return 0;
+// 	}
+// }
 

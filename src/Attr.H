@@ -1,9 +1,12 @@
+#pragma once
 #ifndef ATTR_H
 #define ATTR_H
 
 #include <string>
 
 #include "Node.H"
+
+class XMLValidator;
 
 namespace dom
 {
@@ -43,6 +46,28 @@ public:
 
 	// Algorithm Interface (Strategy pattern)
 	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel);
+};
+
+// Decorator Pattern - Concrete Decorator (Decoding Node)
+class AttrValidator : public virtual dom::Attr, public virtual Node_Impl
+{
+private:
+	dom::Attr* wrappedAttribute;
+	XMLValidator* validator;
+
+public:
+	AttrValidator(dom::Attr* attr, XMLValidator* val);
+
+	virtual ~AttrValidator();
+
+	virtual const std::string &	getName(void) { return wrappedAttribute->getName(); }
+	virtual const std::string &	getValue(void) { return wrappedAttribute->getValue(); }
+	virtual void			setValue(const std::string & value);
+	virtual dom::Element *		getOwnerElement(void) { return wrappedAttribute->getOwnerElement(); }
+
+	// Algorithm Interface (Strategy pattern)
+	virtual void serialize(SerializationStrategy* strategy, std::fstream & file, int indentationLevel) { wrappedAttribute->serialize(strategy, file, indentationLevel); }
+
 };
 
 #endif // ATTR_H

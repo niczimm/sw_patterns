@@ -2,6 +2,8 @@
 #include "Attr.H"
 #include "Document.H"
 #include "Text.H"
+#include "XMLValidator.H"
+#include "Node.H"
 
 
 Element_Impl::Element_Impl(const std::string & tagName, dom::Document * document) : Node_Impl(tagName, dom::Node::ELEMENT_NODE),
@@ -174,7 +176,7 @@ void Element_Impl::serialize(SerializationStrategy* strategy, std::fstream & fil
 		for (dom::NodeList::iterator i = getChildNodes()->begin();
 			i != getChildNodes()->end();
 			i++)
-			if (dynamic_cast<dom::Element *>(*i) != 0 || dynamic_cast<dom::Text *>(*i) != 0) //TODO
+			if (dynamic_cast<dom::Element *>(*i) != 0 || dynamic_cast<dom::Text *>(*i) != 0)
 				(*i)->serialize(strategy, file, indentationLevel);
 
 		indentationLevel--;
@@ -183,4 +185,46 @@ void Element_Impl::serialize(SerializationStrategy* strategy, std::fstream & fil
 		strategy->newline(file);
 	}
 	
+}
+
+ElementValidator::ElementValidator(Element* elem, XMLValidator* v)
+	: wrappedElement(elem), validator(v), Node_Impl("", dom::Node::ELEMENT_NODE), attributes(document) {}
+ElementValidator::~ElementValidator() {}
+
+	// virtual void			removeAttribute(const std::string & name);
+	// virtual dom::Attr *		removeAttributeNode(dom::Attr * oldAttr);
+void ElementValidator::setAttribute(const std::string & name, const std::string & value){
+	if (validator->canAddAttribute(wrappedElement, name)) {
+		wrappedElement->setAttribute(name, value);
+	} else {
+		throw std::runtime_error("Invalid attribute");
+	}
+}
+dom::Attr *	ElementValidator::setAttributeNode(dom::Attr * newAttr)
+{
+	if (validator->canAddAttribute(wrappedElement, newAttr->getName())) {
+		return wrappedElement->setAttributeNode(newAttr);
+	} else {
+		throw std::runtime_error("Invalid attribute");
+	}
+}
+
+dom::Node* ElementValidator::appendChild(dom::Node* child) {
+	// child can be Element or Text for Validation wrapper
+	if (dynamic_cast<dom::Element *>(child) != 0) {
+		if (validator->canAddElement(wrappedElement, dynamic_cast<dom::Element *>(child)->getTagName())) {
+			return wrappedElement->appendChild(child);
+		} else {
+			throw std::runtime_error("Invalid child element");
+		}
+	} else if (dynamic_cast<dom::Text *>(child) != 0) {
+		if (validator->canAddText(wrappedElement)) {
+			return wrappedElement->appendChild(child);
+		} else {
+			throw std::runtime_error("Invalid child text");
+		}
+	} else {
+		// No validation check for other node types
+		return wrappedElement->appendChild(child);
+	}
 }

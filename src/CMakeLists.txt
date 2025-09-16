@@ -20,7 +20,6 @@ target_sources(Patterns PUBLIC
 	Test.C
 	Text.C
 	Text.H
-	XMLSerializer.C
 	XMLSerializer.H
 	XMLTokenizer.C
 	XMLTokenizer.H
